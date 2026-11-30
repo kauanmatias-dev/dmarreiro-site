@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Quando houver domínio, juntar a linha do sitemap, por exemplo:
+# Sitemap: https://dmarreiro.pt/sitemap-index.xml

@@ -1,0 +1,41 @@
+---
+/* Página inicial: junta as secções escolhidas em src/config/cliente.ts, pela ordem lá definida */
+import Base from "../layouts/Base.astro";
+import Header from "../components/layout/Header.astro";
+import Rodape from "../components/layout/Rodape.astro";
+import HeroPalco from "../components/secoes/HeroPalco.astro";
+import Sobre from "../components/secoes/Sobre.astro";
+import ProgramasCarrossel from "../components/secoes/ProgramasCarrossel.astro";
+import LinhaTempo from "../components/secoes/LinhaTempo.astro";
+import Resultados from "../components/secoes/Resultados.astro";
+import Planos from "../components/secoes/Planos.astro";
+import Faq from "../components/secoes/Faq.astro";
+import Cta from "../components/secoes/Cta.astro";
+import { cliente } from "../config/cliente";
+
+// kit de secções: o nome usado na configuração -> o componente
+// (para uma variante nova, ex. "heroDividido", criar o componente e juntá-lo aqui)
+const kit = {
+  heroPalco: HeroPalco,
+  sobre: Sobre,
+  programas: ProgramasCarrossel,
+  linhaTempo: LinhaTempo,
+  resultados: Resultados,
+  planos: Planos,
+  faq: Faq,
+  cta: Cta,
+};
+---
+
+<Base>
+  <Header />
+  <main>
+    {
+      cliente.secoes.map((nome) => {
+        const Secao = kit[nome];
+        return <Secao />;
+      })
+    }
+  </main>
+  <Rodape />
+</Base>

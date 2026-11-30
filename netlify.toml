@@ -1,0 +1,8 @@
+# Configuração do Netlify (usada quando o site é publicado a partir do GitHub)
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # a mesma versão do Node usada no computador do Kauan
+  NODE_VERSION = "24"

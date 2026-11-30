@@ -1,0 +1,55 @@
+---
+/* HERO "PALCO" (ideia 1)
+   Ao fazer scroll o hero fica fixo e encolhe até ser um cartão ao centro;
+   atrás dele aparecem colunas de fotos que se mexem em sentidos opostos.
+   Animação: src/scripts/secoes/heroPalco.ts */
+import { cliente } from "../../config/cliente";
+import Botao from "../ui/Botao.astro";
+
+const { hero, marca } = cliente;
+---
+
+<section class="palco" id="inicio">
+  <div class="palco__grelha" aria-hidden="true">
+    {
+      hero.grelha.map((coluna) => (
+        <div class="coluna">
+          {/* faixa = as fotos 2 vezes seguidas, para o movimento contínuo dar a volta sem salto */}
+          <div class="coluna__faixa">
+            {[...coluna, ...coluna].map((src) => (
+              <div class="ph">
+                <img src={src} alt="" loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="hero">
+    <div class="brilho" aria-hidden="true"><span></span><span></span></div>
+    <p class="hero__nome" aria-hidden="true">{marca.nomeGigante}</p>
+
+    <div class="hero__foto ph ph--recorte">
+      <img src={hero.foto.src} alt={hero.foto.alt} fetchpriority="high" />
+    </div>
+
+    <div class="hero__conteudo">
+      <p class="eyebrow">{hero.eyebrow}</p>
+      <h1 class="hero__titulo">{hero.titulo}</h1>
+      <p class="hero__texto">{hero.texto}</p>
+      <div class="botoes">
+        {hero.botoes.map((b) => <Botao texto={b.texto} href={b.href} tipo={b.tipo} />)}
+      </div>
+    </div>
+
+    <div class="selo">
+      <div class="avatares" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div>
+        <strong>{hero.selo.nota}</strong>
+        <span>{hero.selo.texto}</span>
+      </div>
+    </div>
+  </div>
+</section>

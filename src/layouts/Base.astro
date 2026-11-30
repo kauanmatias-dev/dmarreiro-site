@@ -1,0 +1,62 @@
+---
+/* Layout base: <head>, fontes, estilos, tema e scripts */
+import "@fontsource/anton";
+import "@fontsource-variable/inter";
+import "../styles/base.css";
+import Icones from "../components/ui/Icones.astro";
+import { cliente } from "../config/cliente";
+
+// todos os temas ficam disponíveis; o ativo é escolhido pelo atributo data-tema
+import.meta.glob("../styles/temas/*.css", { eager: true });
+
+const { seo, tema, marca, contactos } = cliente;
+
+// endereço público do site: vem de "site" no astro.config.mjs (preencher quando houver domínio)
+const urlPagina = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+
+// dados de negócio local para o Google (schema.org); as redes com "#" ficam de fora
+const negocio = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: marca.nome,
+  description: seo.descricao,
+  telephone: contactos.telefone,
+  email: contactos.email,
+  areaServed: contactos.local,
+  url: urlPagina,
+  sameAs: contactos.redes.map((r) => r.url).filter((url) => url.startsWith("https://")),
+};
+// "<" escapado para nenhum texto conseguir fechar a tag <script>
+const negocioJson = JSON.stringify(negocio).replace(/</g, "\\u003c");
+---
+
+<!doctype html>
+<html lang={seo.idioma} data-tema={tema}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{seo.titulo}</title>
+    <meta name="description" content={seo.descricao} />
+    <meta name="theme-color" content={seo.corDoBrowser} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {urlPagina && <link rel="canonical" href={urlPagina} />}
+
+    <!-- pré-visualização ao partilhar o link (WhatsApp, Facebook, LinkedIn...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={seo.idioma.replace("-", "_")} />
+    <meta property="og:site_name" content={marca.nome} />
+    <meta property="og:title" content={seo.titulo} />
+    <meta property="og:description" content={seo.descricao} />
+    {urlPagina && <meta property="og:url" content={urlPagina} />}
+    <meta name="twitter:card" content="summary" />
+
+    <script type="application/ld+json" set:html={negocioJson} />
+  </head>
+  <body>
+    <Icones />
+    <slot />
+    <script>
+      import "../scripts/main";
+    </script>
+  </body>
+</html>

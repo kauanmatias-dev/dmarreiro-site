@@ -1,0 +1,61 @@
+---
+/* Rodapé + botão flutuante do WhatsApp */
+import { cliente, linkWhatsapp } from "../../config/cliente";
+import Logo from "../ui/Logo.astro";
+
+const { marca, contactos, navegacao, rodape } = cliente;
+const ano = new Date().getFullYear();
+---
+
+<footer class="rodape">
+  <div class="container">
+    <div class="rodape__colunas">
+      <div class="rodape__marca">
+        <Logo tamanho="grande" />
+        <p class="texto-suave">{rodape.descricao}</p>
+        {/* Newsletter tratada pelo Netlify Forms (os emails aparecem no painel do Netlify → Forms).
+            O campo "bot-field" é uma armadilha para robôs de spam: está escondido e as pessoas não o preenchem.
+            Se o cliente não quiser newsletter, apagar este <form>. */}
+        <form class="newsletter" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="newsletter" />
+          <p hidden>
+            <label>Não preencher: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+          </p>
+          <label class="sr-only" for="email">O seu email</label>
+          <input id="email" name="email" type="email" placeholder="O seu email" autocomplete="email" maxlength="254" required />
+          <button type="submit" aria-label="Subscrever">→</button>
+        </form>
+      </div>
+      <div>
+        <h3>Navegação</h3>
+        <a href="#inicio">Início</a>
+        {navegacao.slice(0, 3).map((l) => <a href={l.href}>{l.texto}</a>)}
+      </div>
+      <div>
+        <h3>Recursos</h3>
+        <a href="#resultados">Resultados</a>
+        <a href="#faq">FAQ</a>
+        <a href="#">Política de privacidade</a>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <a href={`tel:${contactos.telefone.replace(/\s/g, "")}`}>{contactos.telefone}</a>
+        <a href={`mailto:${contactos.email}`}>{contactos.email}</a>
+        <span>{contactos.local}</span>
+      </div>
+    </div>
+
+    <div class="rodape__base">
+      <ul class="pilulas pilulas--escuras">
+        {contactos.redes.map((r) => <li><a href={r.url}>{r.nome}</a></li>)}
+        <li><a href={linkWhatsapp}>WhatsApp</a></li>
+      </ul>
+      <p>© {ano} {marca.nome} — Todos os direitos reservados</p>
+    </div>
+  </div>
+  <p class="rodape__nome" aria-hidden="true">{marca.nomeGigante}</p>
+</footer>
+
+<a href={linkWhatsapp} class="whatsapp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg width="24" height="24" aria-hidden="true"><use href="#conversa"></use></svg>
+</a>

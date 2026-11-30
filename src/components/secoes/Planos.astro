@@ -1,0 +1,35 @@
+---
+/* PLANOS: os cartões são gerados a partir de cliente.planos.itens.
+   O plano com "destaque" fica vermelho e com um selo. */
+import { cliente } from "../../config/cliente";
+import Cabecalho from "../ui/Cabecalho.astro";
+import Botao from "../ui/Botao.astro";
+
+const { planos } = cliente;
+---
+
+<section class="planos secao" id="planos">
+  <div class="container">
+    <Cabecalho etiqueta={planos.etiqueta} titulo={planos.titulo} subtitulo={planos.subtitulo} centrado />
+
+    <div class="planos__grelha">
+      {
+        planos.itens.map((plano) => (
+          <article class:list={["plano", { "plano--destaque": plano.destaque }]}>
+            {plano.destaque && <span class="plano__selo">{plano.destaque}</span>}
+            <h3>{plano.nome}</h3>
+            <p class="plano__desc">{plano.descricao}</p>
+            <p class="plano__preco">
+              <strong>{plano.preco}</strong>
+              <span>/mês</span>
+            </p>
+            <ul>
+              {plano.beneficios.map((b) => <li>{b}</li>)}
+            </ul>
+            <Botao texto={planos.botao} href="#contacto" tipo={plano.destaque ? "branco" : "secundario"} largo />
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

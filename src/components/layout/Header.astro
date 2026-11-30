@@ -1,0 +1,36 @@
+---
+/* Header fixo + menu de ecrã inteiro para o telemóvel */
+import { cliente } from "../../config/cliente";
+import Logo from "../ui/Logo.astro";
+import Botao from "../ui/Botao.astro";
+
+const linksMenu = [{ texto: "Início", href: "#inicio" }, ...cliente.navegacao, { texto: "Contacto", href: "#contacto" }];
+---
+
+<header class="header">
+  <Logo />
+
+  <nav class="nav" aria-label="Navegação principal">
+    {cliente.navegacao.map((link) => <a href={link.href}>{link.texto}</a>)}
+  </nav>
+
+  <Botao texto="Fale comigo" href="#contacto" class="header__cta" />
+
+  <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu__links" aria-label="Menu">
+    {
+      linksMenu.map((link, i) => (
+        <a href={link.href}>
+          <span>{link.texto}</span>
+          <small>{String(i + 1).padStart(2, "0")}</small>
+        </a>
+      ))
+    }
+  </nav>
+  <Botao texto="Agendar avaliação" href="#contacto" tipo="secundario" largo />
+</div>

@@ -1,0 +1,31 @@
+---
+/* Botão com o efeito "interactive hover":
+   a bolinha cresce até encher o botão e entra o texto com uma seta.
+   Uso: <Botao texto="Ver programas" href="#programas" tipo="secundario" /> */
+import type { TipoBotao } from "../../config/tipos";
+
+interface Props {
+  texto: string;
+  href: string;
+  tipo?: TipoBotao;
+  largo?: boolean; // ocupa a largura toda
+  externo?: boolean; // abre noutro separador (ex.: WhatsApp)
+  class?: string;
+}
+
+const { texto, href, tipo = "primario", largo = false, externo = false, class: classeExtra } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={["btn", `btn--${tipo}`, { "btn--largo": largo }, classeExtra]}
+  target={externo ? "_blank" : undefined}
+  rel={externo ? "noopener" : undefined}
+>
+  <span class="btn__texto">{texto}</span>
+  <span class="btn__hover" aria-hidden="true">
+    <span>{texto}</span>
+    <svg><use href="#seta-direita"></use></svg>
+  </span>
+  <span class="btn__ponto" aria-hidden="true"></span>
+</a>

@@ -1,0 +1,22 @@
+---
+/* CTA FINAL: bloco com gradiente da cor da marca + foto em recorte */
+import { cliente, linkWhatsapp } from "../../config/cliente";
+import Botao from "../ui/Botao.astro";
+
+const { cta } = cliente;
+---
+
+<section class="cta secao" id="contacto">
+  <div class="container">
+    <div class="cta__bloco">
+      <div class="cta__texto">
+        <h2 class="h2">{cta.titulo}</h2>
+        <p>{cta.texto}</p>
+        <Botao texto={cta.botao} href={linkWhatsapp} tipo="branco" externo />
+      </div>
+      <div class="ph ph--recorte cta__foto">
+        <img src={cta.foto.src} alt={cta.foto.alt} loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>

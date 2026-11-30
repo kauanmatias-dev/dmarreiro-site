@@ -1,0 +1,18 @@
+---
+/* Logótipo em texto (nome + barra de halteres + subtítulo).
+   Para um cliente com logótipo em imagem, trocar o conteúdo por <img src="/logo.svg" />. */
+import { cliente } from "../../config/cliente";
+
+interface Props {
+  tamanho?: "normal" | "grande";
+}
+
+const { tamanho = "normal" } = Astro.props;
+const { nome, subtitulo } = cliente.marca;
+---
+
+<a href="#inicio" class:list={["logo", { "logo--grande": tamanho === "grande" }]} aria-label={`${nome}, voltar ao início`}>
+  <span class="logo__nome">{nome}</span>
+  <span class="logo__barra" aria-hidden="true"></span>
+  <span class="logo__sub">{subtitulo}</span>
+</a>

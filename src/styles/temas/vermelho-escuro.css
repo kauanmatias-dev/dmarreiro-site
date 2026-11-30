@@ -1,0 +1,30 @@
+/* =========================================================
+   TEMA: vermelho-escuro (usado no cliente DMARREIRO)
+   Paleta inspirada na referência OPTIQ: vermelho puro e vivo,
+   gradientes vermelho → preto e fundo preto absoluto.
+   Para criar um tema novo: copie este ficheiro, mude o nome
+   do seletor e as cores, e escolha-o em src/config/cliente.ts
+   ========================================================= */
+
+[data-tema="vermelho-escuro"] {
+  /* fundos (do mais escuro para o mais claro) */
+  --fundo: #000000;
+  --fundo-2: #0a0a0a;
+  --fundo-3: #141414;
+  --fundo-alt: #110101; /* vinho quase preto: passos, menu, rodapé */
+  --superficie: #1a1a1a;
+  --linha: #262626;
+
+  /* cor da marca */
+  --cor: #e60202; /* vermelho principal (botões, destaques) */
+  --cor-viva: #ff2a1f; /* hover e brilhos */
+  --cor-media: #930101; /* meio dos gradientes */
+  --cor-escura: #650201; /* fim dos gradientes dos cartões */
+  --cor-profunda: #300000; /* transição para o preto */
+  --cor-brilho: #ff3b2e; /* brilho quente no bloco do CTA final */
+
+  /* texto */
+  --texto: #ffffff;
+  --texto-suave: #b0b0b0;
+  --texto-apagado: #6a6a6a;
+}

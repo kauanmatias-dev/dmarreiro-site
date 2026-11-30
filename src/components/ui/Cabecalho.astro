@@ -1,0 +1,30 @@
+---
+/* Cabeçalho de secção: etiqueta + título (+ subtítulo opcional) */
+interface Props {
+  etiqueta: string;
+  titulo: string;
+  subtitulo?: string;
+  centrado?: boolean;
+}
+
+const { etiqueta, titulo, subtitulo, centrado = false } = Astro.props;
+---
+
+{
+  centrado ? (
+    <div class="cabecalho cabecalho--centro">
+      <span class="etiqueta">{etiqueta}</span>
+      <h2 class="h2">{titulo}</h2>
+      {subtitulo && <p class="texto-suave">{subtitulo}</p>}
+    </div>
+  ) : (
+    <div class="cabecalho">
+      <div>
+        <span class="etiqueta">{etiqueta}</span>
+        <h2 class="h2">{titulo}</h2>
+      </div>
+      {subtitulo && <p class="texto-suave cabecalho__sub">{subtitulo}</p>}
+      <slot />
+    </div>
+  )
+}

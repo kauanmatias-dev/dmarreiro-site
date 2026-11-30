@@ -1,0 +1,45 @@
+---
+/* FAQ em formato de conversa (inspirado no "Scroll FAQ Accordion" do 21st.dev):
+   - pergunta = bolha escura à esquerda; resposta = bolha vermelha à direita
+   - desktop: a secção fica fixa e as perguntas abrem-se uma a uma com o scroll
+   - também dá para abrir com clique/toque; só fica uma aberta de cada vez
+   Interação: src/scripts/secoes/faq.ts */
+import { cliente, linkWhatsapp } from "../../config/cliente";
+import Botao from "../ui/Botao.astro";
+
+const { faq } = cliente;
+const total = String(faq.perguntas.length).padStart(2, "0");
+---
+
+<section class="faq secao" id="faq">
+  <div class="faq__palco">
+    <div class="container faq__grelha">
+      <div class="faq__cabecalho">
+        <span class="etiqueta">{faq.etiqueta}</span>
+        <h2 class="h2">{faq.titulo}</h2>
+        <p class="texto-suave">{faq.texto}</p>
+        <div class="progresso" aria-hidden="true">
+          <span class="progresso__num"><b class="js-faq-atual">01</b> / {total}</span>
+          <span class="progresso__barra"><i class="js-faq-barra"></i></span>
+        </div>
+        <Botao texto={faq.botao} href={linkWhatsapp} tipo="secundario" externo />
+      </div>
+
+      <div class="faq__lista">
+        {
+          faq.perguntas.map((p, i) => (
+            <details class="faq-item" open={i === 0}>
+              <summary class="faq-item__pergunta">
+                <span>{p.pergunta}</span>
+                <span class="faq-item__icone" aria-hidden="true" />
+              </summary>
+              <div class="faq-item__resposta">
+                <p>{p.resposta}</p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

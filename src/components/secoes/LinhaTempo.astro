@@ -1,0 +1,35 @@
+---
+/* COMO FUNCIONA com linha de progresso (ideia 4)
+   A linha enche com o scroll e cada passo acende. Animação: src/scripts/secoes/linhaTempo.ts */
+import { cliente } from "../../config/cliente";
+import Cabecalho from "../ui/Cabecalho.astro";
+
+const { passos } = cliente;
+---
+
+<section class="passos secao" id="como-funciona">
+  <div class="container">
+    <Cabecalho etiqueta={passos.etiqueta} titulo={passos.titulo} />
+
+    <div class="linha-tempo">
+      <div class="linha-tempo__linha" aria-hidden="true"><i class="linha-tempo__progresso"></i></div>
+      <ol>
+        {
+          passos.itens.map((passo, i) => (
+            <li class="passo">
+              <span class="passo__ponto" aria-hidden="true" />
+              <span class="passo__num">{String(i + 1).padStart(2, "0")}</span>
+              <div class="passo__texto">
+                <h3>{passo.titulo}</h3>
+                <p>{passo.descricao}</p>
+              </div>
+              <div class="ph passo__foto">
+                <img src={passo.foto.src} alt={passo.foto.alt} loading="lazy" />
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>

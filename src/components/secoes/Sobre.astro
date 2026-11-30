@@ -1,0 +1,35 @@
+---
+/* SOBRE: foto + apresentação + números que contam + certificações */
+import { cliente } from "../../config/cliente";
+
+const { sobre } = cliente;
+---
+
+<section class="sobre secao" id="sobre">
+  <div class="container sobre__grelha">
+    <div class="ph sobre__foto">
+      <img src={sobre.foto.src} alt={sobre.foto.alt} loading="lazy" />
+    </div>
+    <div class="sobre__texto">
+      <span class="etiqueta">{sobre.etiqueta}</span>
+      <h2 class="sobre__lead">{sobre.lead}</h2>
+      <p class="texto-suave">{sobre.texto}</p>
+      <ul class="numeros">
+        {
+          sobre.numeros.map((n) => (
+            <li>
+              <strong data-contar={n.valor} data-sufixo={n.sufixo}>
+                {n.valor}
+                {n.sufixo}
+              </strong>
+              <span>{n.legenda}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <ul class="pilulas">
+        {sobre.certificacoes.map((c) => <li>{c}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>

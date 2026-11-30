@@ -1,0 +1,55 @@
+---
+/* RESULTADOS: antes/depois arrastável + testemunhos com setas.
+   Interação: src/scripts/secoes/resultados.ts */
+import { cliente } from "../../config/cliente";
+import Cabecalho from "../ui/Cabecalho.astro";
+
+const { resultados } = cliente;
+const primeiro = resultados.testemunhos[0];
+---
+
+<section class="resultados secao" id="resultados">
+  <div class="container">
+    <Cabecalho etiqueta={resultados.etiqueta} titulo={resultados.titulo} subtitulo={resultados.subtitulo} />
+
+    <div class="resultados__grelha">
+      <div class="comparar" style="--pos: 50%">
+        <div class="ph comparar__depois">
+          <img src={resultados.depois.src} alt={resultados.depois.alt} loading="lazy" />
+        </div>
+        <div class="ph comparar__antes">
+          <img src={resultados.antes.src} alt={resultados.antes.alt} loading="lazy" />
+        </div>
+        <span class="comparar__rotulo">Antes</span>
+        <span class="comparar__rotulo comparar__rotulo--dir">Depois</span>
+        <span class="comparar__pega" aria-hidden="true"></span>
+        <input class="comparar__range" type="range" min="0" max="100" value="50" aria-label="Comparar foto antes e depois" />
+      </div>
+
+      <figure class="testemunho">
+        <div class="testemunho__topo">
+          <span class="testemunho__aspas" aria-hidden="true">“</span>
+          <blockquote class="js-test-texto">{primeiro.texto}</blockquote>
+          <ul class="pilulas pilulas--escuras js-test-tags">
+            {primeiro.tags.map((t) => <li>{t}</li>)}
+          </ul>
+        </div>
+        <figcaption class="testemunho__autor">
+          <span class="avatar" aria-hidden="true"></span>
+          <span class="testemunho__nome">
+            <strong class="js-test-nome">{primeiro.nome}</strong>
+            <small class="js-test-info">{primeiro.info}</small>
+          </span>
+          <span class="setas">
+            <button type="button" class="seta js-test-ant" aria-label="Testemunho anterior">←</button>
+            <button type="button" class="seta seta--cheia js-test-seg" aria-label="Testemunho seguinte">→</button>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- dados dos testemunhos para o JavaScript
+       (o "<" é escapado para um texto com "</script>" não conseguir fechar esta tag) -->
+  <script type="application/json" id="dados-testemunhos" set:html={JSON.stringify(resultados.testemunhos).replace(/</g, "\\u003c")} />
+</section>

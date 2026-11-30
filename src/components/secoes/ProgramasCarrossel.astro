@@ -1,0 +1,44 @@
+---
+/* PROGRAMAS em carrossel horizontal (ideia 3)
+   Desktop: a secção fica fixa e os cards andam para o lado com o scroll.
+   Telemóvel: swipe com o dedo. Animação: src/scripts/secoes/programas.ts */
+import { cliente } from "../../config/cliente";
+
+const { programas } = cliente;
+const total = String(programas.itens.length).padStart(2, "0");
+---
+
+<section class="programas" id="programas">
+  <div class="programas__palco">
+    <div class="container programas__topo">
+      <div>
+        <span class="etiqueta">{programas.etiqueta}</span>
+        <h2 class="h2">{programas.titulo}</h2>
+      </div>
+      <div class="progresso" aria-hidden="true">
+        <span class="progresso__num"><b class="js-prog-atual">01</b> / {total}</span>
+        <span class="progresso__barra"><i class="js-prog-barra"></i></span>
+      </div>
+    </div>
+
+    <div class="programas__trilho">
+      {
+        programas.itens.map((p, i) => (
+          <article class:list={["pcard", { "is-ativo": i === 0 }]}>
+            <div class="ph pcard__foto">
+              <img src={p.foto.src} alt={p.foto.alt} loading="lazy" />
+            </div>
+            <div class="pcard__corpo">
+              <span class="pilula">{p.etiqueta}</span>
+              <h3>{p.titulo}</h3>
+              <p>{p.descricao}</p>
+              <a href="#planos" class="link">
+                Saber mais <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
